@@ -1,0 +1,10 @@
+.git
+.idea
+.gradle
+.kotlin
+build
+out
+*.log
+.env
+.env.*
+local.properties

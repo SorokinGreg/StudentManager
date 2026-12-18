@@ -42,6 +42,7 @@ captures/
 # Local environment and credentials
 .env
 .env.*
+!.env.example
 secrets.properties
 credentials.properties
 google-services.json
