@@ -219,3 +219,57 @@ Check that the updated record has score `20` and that the final query returns no
 - [crudSpringBoot backend](https://github.com/omidiDeveloper/crudSpringBoot) — [original MIT license](crudSpringBoot/LICENSE).
 
 The component licenses retain their original copyright notices.
+## Quick Start with Docker
+
+### Prerequisites
+
+- Git
+- Docker Desktop
+- Android Studio (for mobile testing)
+
+### Start the environment
+
+```bash
+cp .env.example .env
+```
+
+Set your database password in `.env`.
+
+```bash
+docker compose up -d --build
+```
+
+PostgreSQL and Spring Boot will start automatically.
+A fresh, empty database is populated with 100 test students.
+
+### Service endpoints
+
+| Service | Address |
+|---|---|
+| REST API | http://localhost:8080/students |
+| PostgreSQL | localhost:5433 |
+
+Database: `student_manager`
+
+Username: `student_app`
+
+### Android application
+
+Open `StudentManager_app` in Android Studio.
+Start the emulator and run:
+
+```bash
+adb reverse tcp:8080 tcp:8080
+```
+
+Run the Android application.
+
+### Stop the environment
+
+```bash
+docker compose down
+```
+
+Database records are preserved in a Docker volume.
+
+Warning: `docker compose down -v` deletes the database volume.
